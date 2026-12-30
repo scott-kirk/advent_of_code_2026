@@ -68,7 +68,7 @@ fn main() -> io::Result<()> {
             Ok(number) => number,
             Err(error) => panic!("Not a number: {error}"),
         };
-        counts.entry(num).and_modify(|num| *num += 1).or_insert(0);
+        counts.entry(num).and_modify(|num| *num += 1).or_insert(1);
     }
     let part_1_answer = top_3_common_multiplier(&counts);
     println!("Part 1 answer: {part_1_answer}");
