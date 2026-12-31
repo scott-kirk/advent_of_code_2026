@@ -36,7 +36,7 @@ fn part_1_answer(tree_farm: &Vec<Vec<bool>>) -> i32 {
 }
 
 fn part_2_answer(tree_farm: &Vec<Vec<bool>>) -> i32 {
-    let mut rotated_tree_square_count = 0;
+    let mut tree_square_count = 0;
     for start_tree_row_idx in 0..tree_farm.len() {
         let start_tree_row = tree_farm.get(start_tree_row_idx).unwrap();
         for start_tree_idx in 0..start_tree_row.len() {
@@ -46,7 +46,7 @@ fn part_2_answer(tree_farm: &Vec<Vec<bool>>) -> i32 {
 
             for end_tree_idx in (start_tree_idx + 1)..start_tree_row.len() {
                 let tree_square_x_size = end_tree_idx - start_tree_idx;
-                for vertical_tree_hunter_idx in (start_tree_row_idx + 1)..tree_farm.len() {
+                for vertical_tree_hunter_idx in (start_tree_row_idx)..tree_farm.len() {
                     let tree_hunter_row = tree_farm.get(vertical_tree_hunter_idx).unwrap();
                     if *tree_hunter_row.get(end_tree_idx).unwrap() {
                         let tree_square_y_size = vertical_tree_hunter_idx - start_tree_row_idx;
@@ -83,13 +83,13 @@ fn part_2_answer(tree_farm: &Vec<Vec<bool>>) -> i32 {
                         {
                             continue;
                         }
-                        rotated_tree_square_count += 1;
+                        tree_square_count += 1;
                     }
                 }
             }
         }
     }
-    return rotated_tree_square_count + part_1_answer(tree_farm);
+    return tree_square_count;
 }
 
 fn main() -> io::Result<()> {
